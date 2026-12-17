@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1000" viewBox="0 0 800 1000">
+  <defs><linearGradient id="bg" x1=".2" y1="1" x2=".8" y2="0"><stop stop-color="#0B0A0D"/><stop offset=".55" stop-color="#201B22"/><stop offset="1" stop-color="#FF4FA3"/></linearGradient></defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <rect x="90" y="90" width="620" height="760" rx="34" fill="#151319" stroke="#FFC0DA" stroke-opacity=".28" stroke-width="3"/>
+  <rect x="145" y="145" width="510" height="400" rx="20" fill="#FF2D7A" fill-opacity=".72"/>
+  <circle cx="400" cy="345" r="145" fill="#FFC0DA" fill-opacity=".22"/>
+  <rect x="145" y="585" width="510" height="28" rx="14" fill="#F7F3F5" fill-opacity=".8"/>
+  <rect x="145" y="635" width="350" height="22" rx="11" fill="#A49BA3" fill-opacity=".9"/>
+  <rect x="145" y="690" width="510" height="90" rx="18" fill="#201B22" stroke="#F7F3F5" stroke-opacity=".12"/>
+  <text x="145" y="915" fill="#F7F3F5" font-family="Arial,sans-serif" font-size="40" font-weight="700">PLACEHOLDER · Social Mockup</text>
+</svg>

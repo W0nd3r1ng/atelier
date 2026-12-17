@@ -8,17 +8,17 @@
 
 ## 1. What Labs is really for
 
-From the blueprint: *"Interactive features should demonstrate actual capabilities"* and *"a few complete, polished experiences are better than many unfinished prototypes."*
+From the blueprint: _"Interactive features should demonstrate actual capabilities"_ and _"a few complete, polished experiences are better than many unfinished prototypes."_
 
-So each demo is **sales proof**, not a toy. For every demo ask: *"What would a prospective client think after using this?"*
+So each demo is **sales proof**, not a toy. For every demo ask: _"What would a prospective client think after using this?"_
 
-| Demo | The client should think… | Service it sells |
-|---|---|---|
-| AI Studio | "They can build an assistant for my business." | AI & Intelligence |
-| Data Studio | "They can build the dashboard my team needs." | Digital Development |
-| Commerce Lab | "They can build my online store." | Digital Development |
-| Automation Lab | "They can remove manual work from my operations." | AI & Intelligence |
-| Creative Preview *(optional 5th, in blueprint §5 but not in the Phase 4 list)* | "They have taste and can direct a brand." | Creative Direction |
+| Demo                                                                           | The client should think…                          | Service it sells    |
+| ------------------------------------------------------------------------------ | ------------------------------------------------- | ------------------- |
+| AI Studio                                                                      | "They can build an assistant for my business."    | AI & Intelligence   |
+| Data Studio                                                                    | "They can build the dashboard my team needs."     | Digital Development |
+| Commerce Lab                                                                   | "They can build my online store."                 | Digital Development |
+| Automation Lab                                                                 | "They can remove manual work from my operations." | AI & Intelligence   |
+| Creative Preview _(optional 5th, in blueprint §5 but not in the Phase 4 list)_ | "They have taste and can direct a brand."         | Creative Direction  |
 
 **Recommendation:** treat the blueprint's four Phase 4 demos as the scope, and treat Creative Preview as a cheap bonus if time allows. Ship each demo independently behind its own flag.
 
@@ -42,7 +42,8 @@ src/demo-data/               ← ALL fictional data lives here, never mixed with
 ```
 
 ### 2.2 `LabShell` requirements
-- **`DemoBadge`:** always visible — "Demo · fictional data". Satisfies the blueprint's *clear demo labels*.
+
+- **`DemoBadge`:** always visible — "Demo · fictional data". Satisfies the blueprint's _clear demo labels_.
 - **"What this demonstrates"** (1–2 sentences, business language, no jargon).
 - **"How it's built"** panel (stack chips + 3 bullets). This doubles as credibility for technical buyers.
 - **CTA:** "Want something like this?" → `/contact?service=<slug>` (reuses Phase 2 prefill).
@@ -54,12 +55,17 @@ src/demo-data/               ← ALL fictional data lives here, never mixed with
 
 ```ts
 export interface LabDemo {
-  slug: 'ai-studio' | 'data-studio' | 'commerce-lab' | 'automation-lab' | 'creative-preview';
+  slug:
+    | "ai-studio"
+    | "data-studio"
+    | "commerce-lab"
+    | "automation-lab"
+    | "creative-preview";
   title: string;
   summary: string;
-  service: ServiceSlug;           // links demo ↔ service page ↔ case studies
-  enabled: boolean;               // per-demo flag
-  complexity: 'S' | 'M' | 'L';
+  service: ServiceSlug; // links demo ↔ service page ↔ case studies
+  enabled: boolean; // per-demo flag
+  complexity: "S" | "M" | "L";
 }
 ```
 
@@ -75,18 +81,20 @@ Each demo has: **Goal → Options → Recommendation → Build outline → What 
 
 ### 3.1 Data Studio (sample dashboard) — complexity **M**
 
-**Goal:** a believable business dashboard for a *fictional* company.
+**Goal:** a believable business dashboard for a _fictional_ company.
 
 **Options**
-| | Approach | Pros | Cons |
-|---|---|---|---|
-| A | Hand-built charts in SVG | Total control, great learning | Slow to build |
-| B | **Recharts** (or similar chart lib) | Fast, React-native, good defaults | Look needs theming to match brand |
-| C | Dashboard kit (e.g., Tremor) | Fastest | Looks generic, less "ours" |
+
+|     | Approach                            | Pros                              | Cons                              |
+| --- | ----------------------------------- | --------------------------------- | --------------------------------- |
+| A   | Hand-built charts in SVG            | Total control, great learning     | Slow to build                     |
+| B   | **Recharts** (or similar chart lib) | Fast, React-native, good defaults | Look needs theming to match brand |
+| C   | Dashboard kit (e.g., Tremor)        | Fastest                           | Looks generic, less "ours"        |
 
 **Recommendation:** **B**, themed with brand tokens (pink for the one highlighted series, greys for the rest — respects the "pink budget").
 
 **Build outline**
+
 1. Fictional company (e.g., "Sample Café Co.") defined in `demo-data/`.
 2. **Deterministic** synthetic data generator (seeded random) → same data every load; no network.
 3. KPI cards (revenue, orders, avg. order value, repeat rate) with delta vs. previous period.
@@ -107,21 +115,24 @@ Each demo has: **Goal → Options → Recommendation → Build outline → What 
 **Goal:** product discovery → cart → sample checkout. **No real payments** (blueprint rule).
 
 **Options for checkout**
-| | Approach | Notes |
-|---|---|---|
-| A | **Fake checkout form** ending in a clear "This was a demo — no payment taken" screen | Safest; recommended |
-| B | Stripe *test mode* | More "real", but adds keys, webhooks, and risk of confusion. Good later study project |
 
-**Recommendation:** **A** now. Consider B as a stretch *after* launch.
+|     | Approach                                                                             | Notes                                                                                 |
+| --- | ------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------- |
+| A   | **Fake checkout form** ending in a clear "This was a demo — no payment taken" screen | Safest; recommended                                                                   |
+| B   | Stripe _test mode_                                                                   | More "real", but adds keys, webhooks, and risk of confusion. Good later study project |
+
+**Recommendation:** **A** now. Consider B as a stretch _after_ launch.
 
 **Build outline**
+
 1. ~12 fictional products in `demo-data/` with placeholder imagery (generate/own assets only).
 2. Product grid: search, category filter, sort, quick-view.
-3. Cart: add/remove/quantity, subtotal, tax/shipping *simulation*, persists on reload.
+3. Cart: add/remove/quantity, subtotal, tax/shipping _simulation_, persists on reload.
 4. Checkout steps: details → shipping → review → demo confirmation.
 5. Order summary screen with a clear demo disclaimer.
 
 **State management options**
+
 - `useReducer` + Context + `localStorage` sync (fewest deps, great fundamentals) **← recommended for learning**
 - Zustand with `persist` (less boilerplate, small dependency)
 
@@ -135,20 +146,22 @@ Each demo has: **Goal → Options → Recommendation → Build outline → What 
 
 ### 3.3 AI Studio (conversational demo) — complexity **M–L**
 
-**Goal:** show a *client-style* AI assistant working well.
+**Goal:** show a _client-style_ AI assistant working well.
 
-> ⚠️ **Overlap to resolve first:** Phase 5 builds *ATELIER Intelligence* (the agency's own RAG consultant). If AI Studio is the same thing, you build it twice. Decide the relationship (Decision D1).
+> ⚠️ **Overlap to resolve first:** Phase 5 builds _ATELIER Intelligence_ (the agency's own RAG consultant). If AI Studio is the same thing, you build it twice. Decide the relationship (Decision D1).
 
 **Options**
-| | Approach | Learns you… | Honest take |
-|---|---|---|---|
-| A | Scripted/mocked replies | little | ❌ Conflicts with "demonstrate actual capabilities." Use only as a *fallback* when the daily budget is exhausted |
-| B | **Real LLM + small fixed knowledge base in the prompt** (fictional business, e.g., café FAQ) | streaming, prompts, guardrails, cost control | ✅ Best Phase 4 scope. No vectors needed |
-| C | Mini-RAG with pgvector over the fictional KB | embeddings, chunking, retrieval | Excellent, but it's Phase 5 material — doing it now makes Phase 5 faster |
 
-**Recommendation:** **B in Phase 4, designed so Phase 5 can swap the "context" step for retrieval.** The demo persona is a *fictional client's* assistant ("Ask Sample Café"), which proves the service you sell. ATELIER Intelligence (Phase 5) remains the agency's own consultant.
+|     | Approach                                                                                     | Learns you…                                  | Honest take                                                                                                      |
+| --- | -------------------------------------------------------------------------------------------- | -------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| A   | Scripted/mocked replies                                                                      | little                                       | ❌ Conflicts with "demonstrate actual capabilities." Use only as a _fallback_ when the daily budget is exhausted |
+| B   | **Real LLM + small fixed knowledge base in the prompt** (fictional business, e.g., café FAQ) | streaming, prompts, guardrails, cost control | ✅ Best Phase 4 scope. No vectors needed                                                                         |
+| C   | Mini-RAG with pgvector over the fictional KB                                                 | embeddings, chunking, retrieval              | Excellent, but it's Phase 5 material — doing it now makes Phase 5 faster                                         |
+
+**Recommendation:** **B in Phase 4, designed so Phase 5 can swap the "context" step for retrieval.** The demo persona is a _fictional client's_ assistant ("Ask Sample Café"), which proves the service you sell. ATELIER Intelligence (Phase 5) remains the agency's own consultant.
 
 **Build outline**
+
 1. `POST /api/labs/ai` route handler (server only).
 2. System prompt + small KB live **server-side**; never sent to the browser.
 3. Streaming responses to the UI (Vercel AI SDK `ai` + provider package is the common path — check current docs — or the provider's streaming API directly).
@@ -166,27 +179,29 @@ Each demo has: **Goal → Options → Recommendation → Build outline → What 
 
 ### 3.4 Automation Lab (workflow demo) — complexity **M–L**
 
-**Goal:** make "workflow automation" tangible: *an event happens → steps run → outcomes appear.*
+**Goal:** make "workflow automation" tangible: _an event happens → steps run → outcomes appear._
 
 **Options**
-| | Approach | Notes |
-|---|---|---|
-| A | Animated diagram (SVG + Motion) of a fixed flow | Pretty, not interactive |
-| B | **Interactive node canvas (React Flow) with a *simulated* engine** | Visitor clicks "New customer inquiry" and watches steps execute with realistic outputs |
-| C | Real automation backend (n8n/webhooks/queues) | Real, but heavy, risky, expensive to host safely |
 
-**Recommendation:** **B.** The "engine" is a small deterministic state machine in the browser; the *visuals and logic model* are real, the side-effects are simulated and labelled as such.
+|     | Approach                                                           | Notes                                                                                  |
+| --- | ------------------------------------------------------------------ | -------------------------------------------------------------------------------------- |
+| A   | Animated diagram (SVG + Motion) of a fixed flow                    | Pretty, not interactive                                                                |
+| B   | **Interactive node canvas (React Flow) with a _simulated_ engine** | Visitor clicks "New customer inquiry" and watches steps execute with realistic outputs |
+| C   | Real automation backend (n8n/webhooks/queues)                      | Real, but heavy, risky, expensive to host safely                                       |
+
+**Recommendation:** **B.** The "engine" is a small deterministic state machine in the browser; the _visuals and logic model_ are real, the side-effects are simulated and labelled as such.
 
 **Example scenario:** "New inquiry → classify (AI) → create lead → notify Slack/email → add to follow-up list → auto-reply drafted." Visitor can toggle a step off or change a rule and see the flow change.
 
 **Build outline**
+
 1. Define a workflow as data: `nodes[]` + `edges[]` + per-node `run(input) → output` (pure functions).
 2. Runner: executes nodes in order with delays, emits events (`started`, `succeeded`, `skipped`).
 3. UI: canvas, run button, step inspector (shows input/output JSON), event log.
 4. 2–3 preset scenarios (inquiry handling, order fulfilment, content approval).
 5. Mobile fallback: vertical stepper instead of a free canvas.
 
-**Study:** graph data structures, event-driven thinking, finite-state machines (XState is the classic learning path — optional), React Flow docs (custom nodes/edges), queues & webhooks concepts (so you can *explain* the real version to clients).
+**Study:** graph data structures, event-driven thinking, finite-state machines (XState is the classic learning path — optional), React Flow docs (custom nodes/edges), queues & webhooks concepts (so you can _explain_ the real version to clients).
 
 **Risks:** canvas UX on touch devices; scope creep into a full builder (don't — presets only); looking fake (show real-looking JSON payloads).
 
@@ -199,6 +214,7 @@ Each demo has: **Goal → Options → Recommendation → Build outline → What 
 **Goal:** show creative direction, not just engineering.
 
 **Ideas**
+
 - **Brand-kit playground:** visitor switches palette/type pairing/mood on a fictional brand and the mock-up (logo, social post, landing hero) updates live.
 - **Scrollytelling brand story:** scroll-driven presentation of a fictional campaign.
 
@@ -210,14 +226,14 @@ Each demo has: **Goal → Options → Recommendation → Build outline → What 
 
 ## 4. Suggested build order (ascending risk & complexity)
 
-| Step | Work | Why here |
-|---|---|---|
-| 1 | Labs framework (shell, registry, index, flags) | Everything depends on it; small |
-| 2 | *(optional)* Creative Preview | Quick win; proves the shell; low risk |
-| 3 | Data Studio | Pure front-end; learn data + charts |
-| 4 | Commerce Lab | State management and forms |
-| 5 | AI Studio | Server, secrets, streaming, security — also the on-ramp to Phase 5 |
-| 6 | Automation Lab | Most design-heavy; benefits from everything learned |
+| Step | Work                                           | Why here                                                           |
+| ---- | ---------------------------------------------- | ------------------------------------------------------------------ |
+| 1    | Labs framework (shell, registry, index, flags) | Everything depends on it; small                                    |
+| 2    | _(optional)_ Creative Preview                  | Quick win; proves the shell; low risk                              |
+| 3    | Data Studio                                    | Pure front-end; learn data + charts                                |
+| 4    | Commerce Lab                                   | State management and forms                                         |
+| 5    | AI Studio                                      | Server, secrets, streaming, security — also the on-ramp to Phase 5 |
+| 6    | Automation Lab                                 | Most design-heavy; benefits from everything learned                |
 
 Ship per-demo behind flags; the `/labs` index only lists enabled ones. **Minimum credible Labs launch = 2–3 finished demos**, not all four.
 
@@ -225,15 +241,15 @@ Ship per-demo behind flags; the `/labs` index only lists enabled ones. **Minimum
 
 ## 5. Cross-cutting engineering decisions
 
-| Topic | Recommendation |
-|---|---|
-| Data | Fictional, seeded, in `src/demo-data/`; no network calls for non-AI demos |
-| Secrets | Only AI Studio needs them; server-only route + `server-only` import |
-| Bundle | Each demo code-split; `/labs` index imports **no** demo code |
-| Tests | Unit-test pure logic (cart totals, aggregations, workflow runner, rate-limit helper). Light Playwright smoke per demo |
-| Analytics (Phase 7) | Track "demo started/completed/CTA clicked" events only; no personal data |
-| Legal/ethics | Demo badge everywhere; no real brand names/logos; no real payment fields; disclose AI use and that conversations may be processed by the AI provider |
-| Accessibility | Charts need text alternatives (data table toggle); streamed AI text in `aria-live`; canvas has a keyboard-operable alternative |
+| Topic               | Recommendation                                                                                                                                       |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Data                | Fictional, seeded, in `src/demo-data/`; no network calls for non-AI demos                                                                            |
+| Secrets             | Only AI Studio needs them; server-only route + `server-only` import                                                                                  |
+| Bundle              | Each demo code-split; `/labs` index imports **no** demo code                                                                                         |
+| Tests               | Unit-test pure logic (cart totals, aggregations, workflow runner, rate-limit helper). Light Playwright smoke per demo                                |
+| Analytics (Phase 7) | Track "demo started/completed/CTA clicked" events only; no personal data                                                                             |
+| Legal/ethics        | Demo badge everywhere; no real brand names/logos; no real payment fields; disclose AI use and that conversations may be processed by the AI provider |
+| Accessibility       | Charts need text alternatives (data table toggle); streamed AI text in `aria-live`; canvas has a keyboard-operable alternative                       |
 
 ---
 
@@ -255,7 +271,7 @@ A good rhythm per demo: **(1) read the docs for its core library → (2) build t
 ## 7. Brainstorm prompts (answer these yourself)
 
 1. Which **services do you most want to sell**? Build demos for those first.
-2. Which demo would you be *proudest to show a client in a meeting*?
+2. Which demo would you be _proudest to show a client in a meeting_?
 3. Will AI Studio be a **fictional client's assistant** or the **agency's consultant**? (Decision D1)
 4. What is your **monthly budget** for the public AI demo? (Decision D3)
 5. Do you want visitors to be able to **see the code/architecture** ("How it's built") — and how deep?
@@ -282,18 +298,18 @@ A good rhythm per demo: **(1) read the docs for its core library → (2) build t
 
 ## 9. Decision log (fill in before building)
 
-| ID | Decision | Options | My recommendation | **Your decision** | Date |
-|---|---|---|---|---|---|
-| D1 | AI Studio persona | Fictional client assistant · Agency consultant · Both | Fictional client assistant now; Intelligence in Phase 5 | | |
-| D2 | AI approach in Phase 4 | Mock · Prompt-stuffed KB · Mini-RAG | Prompt-stuffed KB, retrieval-ready | | |
-| D3 | AI monthly budget & kill switch | $ amount / requests per day | Small hard cap + per-IP limit | | |
-| D4 | Chart library | Hand SVG · Recharts · Tremor | Recharts, themed | | |
-| D5 | Cart state | useReducer · Zustand | useReducer (learning) | | |
-| D6 | Checkout realism | Fake form · Stripe test mode | Fake form | | |
-| D7 | Automation approach | Animated diagram · React Flow simulated · Real backend | React Flow simulated | | |
-| D8 | Include Creative Preview? | Yes · No · Later | Yes if time, brand-kit playground | | |
-| D9 | Minimum Labs launch set | Which demos | 3 demos | | |
-| D10 | Fictional brands/names | Names to use | Invented, checked for real-world conflicts | | |
+| ID  | Decision                        | Options                                                | My recommendation                                       | **Your decision** | Date |
+| --- | ------------------------------- | ------------------------------------------------------ | ------------------------------------------------------- | ----------------- | ---- |
+| D1  | AI Studio persona               | Fictional client assistant · Agency consultant · Both  | Fictional client assistant now; Intelligence in Phase 5 |                   |      |
+| D2  | AI approach in Phase 4          | Mock · Prompt-stuffed KB · Mini-RAG                    | Prompt-stuffed KB, retrieval-ready                      |                   |      |
+| D3  | AI monthly budget & kill switch | $ amount / requests per day                            | Small hard cap + per-IP limit                           |                   |      |
+| D4  | Chart library                   | Hand SVG · Recharts · Tremor                           | Recharts, themed                                        |                   |      |
+| D5  | Cart state                      | useReducer · Zustand                                   | useReducer (learning)                                   |                   |      |
+| D6  | Checkout realism                | Fake form · Stripe test mode                           | Fake form                                               |                   |      |
+| D7  | Automation approach             | Animated diagram · React Flow simulated · Real backend | React Flow simulated                                    |                   |      |
+| D8  | Include Creative Preview?       | Yes · No · Later                                       | Yes if time, brand-kit playground                       |                   |      |
+| D9  | Minimum Labs launch set         | Which demos                                            | 3 demos                                                 |                   |      |
+| D10 | Fictional brands/names          | Names to use                                           | Invented, checked for real-world conflicts              |                   |      |
 
 ---
 

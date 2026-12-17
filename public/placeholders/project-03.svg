@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#151319"/><stop offset=".7" stop-color="#201B22"/><stop offset="1" stop-color="#FF2D7A"/></linearGradient></defs>
+  <rect width="1200" height="800" fill="url(#bg)"/>
+  <rect x="120" y="92" width="960" height="550" rx="24" fill="#0B0A0D" stroke="#F7F3F5" stroke-opacity=".16" stroke-width="3"/>
+  <rect x="120" y="92" width="960" height="48" rx="24" fill="#201B22"/>
+  <rect x="155" y="168" width="520" height="420" rx="16" fill="#F7F3F5" fill-opacity=".07"/>
+  <rect x="705" y="168" width="330" height="190" rx="16" fill="#FF4FA3"/>
+  <rect x="705" y="388" width="155" height="200" rx="16" fill="#151319" stroke="#FFC0DA" stroke-opacity=".25"/>
+  <rect x="880" y="388" width="155" height="200" rx="16" fill="#FF2D7A" fill-opacity=".7"/>
+  <text x="120" y="730" fill="#F7F3F5" font-family="Arial,sans-serif" font-size="44" font-weight="700">PLACEHOLDER · Website Mockup</text>
+</svg>

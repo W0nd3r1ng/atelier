@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1000" viewBox="0 0 1500 1000">
+  <defs><linearGradient id="bg" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#0B0A0D"/><stop offset=".58" stop-color="#201B22"/><stop offset="1" stop-color="#FF4FA3"/></linearGradient></defs>
+  <rect width="1500" height="1000" fill="url(#bg)"/>
+  <rect x="140" y="120" width="1220" height="680" rx="30" fill="#151319" stroke="#F7F3F5" stroke-opacity=".14" stroke-width="3"/>
+  <rect x="180" y="160" width="340" height="600" rx="18" fill="#FF4FA3"/>
+  <rect x="550" y="160" width="370" height="280" rx="18" fill="#201B22" stroke="#FFC0DA" stroke-opacity=".32"/>
+  <rect x="550" y="470" width="370" height="290" rx="18" fill="#FF2D7A" fill-opacity=".7"/>
+  <rect x="950" y="160" width="370" height="600" rx="18" fill="#F7F3F5" fill-opacity=".08"/>
+  <circle cx="1135" cy="460" r="120" fill="#FFC0DA" fill-opacity=".24"/>
+  <text x="140" y="915" fill="#F7F3F5" font-family="Arial,sans-serif" font-size="48" font-weight="700">PLACEHOLDER · Campaign Grid</text>
+</svg>

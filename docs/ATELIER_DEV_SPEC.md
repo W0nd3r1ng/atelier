@@ -2,7 +2,7 @@
 
 > **Audience:** you + the AI coding agent in VS Code (Claude Code / Copilot / etc.).
 > **Source of truth for brand, copy and design intent:** `docs/ATELIER_Brand_and_Website_Blueprint.md`.
-> **This file:** *what to build, in what order, with what acceptance criteria.*
+> **This file:** _what to build, in what order, with what acceptance criteria._
 > **Out of scope here:** Phases 4–7. Phase 4 is in `docs/PHASE4_LABS_STUDY.md` (study/brainstorm only — do **not** implement it from this file).
 
 ---
@@ -16,27 +16,27 @@
 5. **Accessibility and performance are acceptance criteria, not polish.** Every component must work with keyboard, visible focus, and `prefers-reduced-motion`.
 6. When a library API is version-sensitive (Next.js, Tailwind, Sanity/next-sanity, Motion), **check the installed version's current docs** before coding from memory.
 7. Stop at the **Phase 3 gate** (Section 8). Do not start Labs, AI/RAG, or lead management.
-8. If something in this spec conflicts with the blueprint, follow the blueprint for *content/design intent* and this spec for *technical decisions*, and list the conflict in `docs/DECISIONS.md`.
+8. If something in this spec conflicts with the blueprint, follow the blueprint for _content/design intent_ and this spec for _technical decisions_, and list the conflict in `docs/DECISIONS.md`.
 
 ---
 
 ## 1. Locked technical decisions
 
-| Area | Decision | Notes |
-|---|---|---|
-| Framework | **Next.js (latest stable), App Router, TypeScript `strict`** | Server Components by default; `'use client'` only where needed |
-| Styling | **Tailwind CSS v4** (CSS-first `@theme` tokens) | If scaffold gives v3, convert tokens to `tailwind.config.ts` — same values |
-| Animation | **Motion** (formerly Framer Motion) | Install `motion`, import from `motion/react`. Fallback: `framer-motion` |
-| Advanced scroll/3D | **Not in Phases 1–3** except an *optional, flagged* lazy hero scene (task C12) | GSAP deferred to when a scroll sequence truly needs it |
-| CMS | **Sanity**, embedded Studio at **`/cms`** | ⚠️ NOT `/studio` — that route is the public About page |
-| Content access | **Adapter pattern** (`CONTENT_SOURCE=local \| sanity`) | Phase 2 builds on local seed; Phase 3 swaps adapter, pages don't change |
-| Forms | **Zod** validation + Server Action + **Resend** email | Same schema reused by Phase 6 |
-| Rate limiting | **Upstash Ratelimit** if env present, otherwise skip in dev | In-memory limiting is unreliable on serverless |
-| Database | **Not used in Phases 1–3** | Supabase/Postgres + pgvector arrive Phase 5–6. Leads/PII never go into Sanity |
-| Hosting | Vercel (assumed) | Preview deploy per branch |
-| Package manager | **npm** | Fewest surprises on Windows/VS Code |
-| Node | Current LTS | Add `"engines"` + `.nvmrc` |
-| Lint/format | ESLint (Next config) + Prettier | |
+| Area               | Decision                                                                       | Notes                                                                         |
+| ------------------ | ------------------------------------------------------------------------------ | ----------------------------------------------------------------------------- |
+| Framework          | **Next.js (latest stable), App Router, TypeScript `strict`**                   | Server Components by default; `'use client'` only where needed                |
+| Styling            | **Tailwind CSS v4** (CSS-first `@theme` tokens)                                | If scaffold gives v3, convert tokens to `tailwind.config.ts` — same values    |
+| Animation          | **Motion** (formerly Framer Motion)                                            | Install `motion`, import from `motion/react`. Fallback: `framer-motion`       |
+| Advanced scroll/3D | **Not in Phases 1–3** except an _optional, flagged_ lazy hero scene (task C12) | GSAP deferred to when a scroll sequence truly needs it                        |
+| CMS                | **Sanity**, embedded Studio at **`/cms`**                                      | ⚠️ NOT `/studio` — that route is the public About page                        |
+| Content access     | **Adapter pattern** (`CONTENT_SOURCE=local \| sanity`)                         | Phase 2 builds on local seed; Phase 3 swaps adapter, pages don't change       |
+| Forms              | **Zod** validation + Server Action + **Resend** email                          | Same schema reused by Phase 6                                                 |
+| Rate limiting      | **Upstash Ratelimit** if env present, otherwise skip in dev                    | In-memory limiting is unreliable on serverless                                |
+| Database           | **Not used in Phases 1–3**                                                     | Supabase/Postgres + pgvector arrive Phase 5–6. Leads/PII never go into Sanity |
+| Hosting            | Vercel (assumed)                                                               | Preview deploy per branch                                                     |
+| Package manager    | **npm**                                                                        | Fewest surprises on Windows/VS Code                                           |
+| Node               | Current LTS                                                                    | Add `"engines"` + `.nvmrc`                                                    |
+| Lint/format        | ESLint (Next config) + Prettier                                                |                                                                               |
 
 ---
 
@@ -78,6 +78,7 @@ npm i -D prettier prettier-plugin-tailwindcss
   }
 }
 ```
+
 (If `next lint` is removed in the installed Next version, use `eslint .` instead.)
 
 ### 2.4 Folder structure
@@ -173,11 +174,12 @@ NEXT_PUBLIC_FEATURE_HERO_3D=false
 
 ```ts
 export const features = {
-  labs: process.env.NEXT_PUBLIC_FEATURE_LABS === 'true',
-  intelligence: process.env.NEXT_PUBLIC_FEATURE_INTELLIGENCE === 'true',
-  hero3d: process.env.NEXT_PUBLIC_FEATURE_HERO_3D === 'true',
+  labs: process.env.NEXT_PUBLIC_FEATURE_LABS === "true",
+  intelligence: process.env.NEXT_PUBLIC_FEATURE_INTELLIGENCE === "true",
+  hero3d: process.env.NEXT_PUBLIC_FEATURE_HERO_3D === "true",
 } as const;
 ```
+
 When a flag is off: its nav link, homepage section, sitemap entry and route are all absent (route calls `notFound()`).
 
 ---
@@ -195,26 +197,27 @@ When a flag is off: its nav link, homepage section, sitemap entry and route are 
 
 @theme {
   /* Palette — from blueprint §3.1 */
-  --color-obsidian: #101010;   /* page background */
-  --color-graphite: #19171B;   /* cards, secondary surfaces */
-  --color-charcoal: #242127;   /* elevated panels, borders */
-  --color-pink:     #FF4FA3;   /* primary accent */
-  --color-rose:     #FF2D7A;   /* small emphasis, gradients, hover */
-  --color-blush:    #FFB6D5;   /* subtle highlights */
-  --color-ivory:    #F5F1F2;   /* primary text */
-  --color-muted:    #969096;   /* secondary text */
-  --color-silver:   #D5CFD3;   /* dividers, restrained details */
+  --color-obsidian: #101010; /* page background */
+  --color-graphite: #19171b; /* cards, secondary surfaces */
+  --color-charcoal: #242127; /* elevated panels, borders */
+  --color-pink: #ff4fa3; /* primary accent */
+  --color-rose: #ff2d7a; /* small emphasis, gradients, hover */
+  --color-blush: #ffb6d5; /* subtle highlights */
+  --color-ivory: #f5f1f2; /* primary text */
+  --color-muted: #969096; /* secondary text */
+  --color-silver: #d5cfd3; /* dividers, restrained details */
 
   /* Fonts (CSS vars are injected by next/font in layout.tsx) */
-  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
-  --font-sans:    var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-serif:   var(--font-playfair), Georgia, serif;
+  --font-display:
+    var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-playfair), Georgia, serif;
 
   /* Fluid type scale */
   --text-display: clamp(3rem, 8vw, 7.5rem);
-  --text-h1:      clamp(2.5rem, 5.5vw, 5rem);
-  --text-h2:      clamp(2rem, 4vw, 3.5rem);
-  --text-h3:      clamp(1.5rem, 2.4vw, 2rem);
+  --text-h1: clamp(2.5rem, 5.5vw, 5rem);
+  --text-h2: clamp(2rem, 4vw, 3.5rem);
+  --text-h3: clamp(1.5rem, 2.4vw, 2rem);
 
   /* Radius, shadow, motion */
   --radius-card: 1.25rem;
@@ -226,24 +229,40 @@ When a flag is off: its nav link, homepage section, sitemap entry and route are 
 
 /* Semantic aliases — components use THESE, not raw palette names */
 @theme inline {
-  --color-bg:             var(--color-obsidian);
-  --color-surface:        var(--color-graphite);
+  --color-bg: var(--color-obsidian);
+  --color-surface: var(--color-graphite);
   --color-surface-raised: var(--color-charcoal);
-  --color-accent:         var(--color-pink);
-  --color-accent-strong:  var(--color-rose);
-  --color-text:           var(--color-ivory);
-  --color-text-muted:     var(--color-muted);
-  --color-border:         var(--color-charcoal);
+  --color-accent: var(--color-pink);
+  --color-accent-strong: var(--color-rose);
+  --color-text: var(--color-ivory);
+  --color-text-muted: var(--color-muted);
+  --color-border: var(--color-charcoal);
 }
 
 :root {
-  --gradient-brand: linear-gradient(135deg, #FF2D7A 0%, #FF4FA3 55%, #FFB6D5 100%);
+  --gradient-brand: linear-gradient(
+    135deg,
+    #ff2d7a 0%,
+    #ff4fa3 55%,
+    #ffb6d5 100%
+  );
   color-scheme: dark;
 }
 
-html { background: var(--color-bg); color: var(--color-text); }
-body { font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
-h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.02em; }
+html {
+  background: var(--color-bg);
+  color: var(--color-text);
+}
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
 
 /* Focus: visible on every interactive element */
 :where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
@@ -253,7 +272,9 @@ h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.02em; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
@@ -273,15 +294,29 @@ h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.02em; }
 ### 3.3 Fonts (`src/app/layout.tsx`)
 
 ```ts
-import { Space_Grotesk, Inter, Playfair_Display } from 'next/font/google';
+import { Space_Grotesk, Inter, Playfair_Display } from "next/font/google";
 
-const display = Space_Grotesk({ subsets: ['latin'], variable: '--font-space-grotesk', display: 'swap' });
-const body    = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
-const accent  = Playfair_Display({ subsets: ['latin'], style: ['italic'], variable: '--font-playfair', display: 'swap' });
+const display = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-space-grotesk",
+  display: "swap",
+});
+const body = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
+const accent = Playfair_Display({
+  subsets: ["latin"],
+  style: ["italic"],
+  variable: "--font-playfair",
+  display: "swap",
+});
 // <html className={`${display.variable} ${body.variable} ${accent.variable}`}>
 ```
+
 Wrap the app in `<MotionConfig reducedMotion="user">`.
-Playfair Italic is for **occasional** expressive words only (e.g., "*impact*" in the hero) via a `.font-accent` helper (`font-serif italic`).
+Playfair Italic is for **occasional** expressive words only (e.g., "_impact_" in the hero) via a `.font-accent` helper (`font-serif italic`).
 
 ### 3.4 Motion tokens (`src/lib/motion.ts`)
 
@@ -294,29 +329,31 @@ Playfair Italic is for **occasional** expressive words only (e.g., "*impact*" in
 
 Build in `src/components/`. Each is typed, server-compatible unless noted, and appears in `/design-system`.
 
-| Component | Spec |
-|---|---|
-| `Container` | max-w ~1280px, responsive horizontal padding |
-| `Section` | vertical rhythm (`py-24 md:py-32`), optional `id`, `aria-labelledby` |
-| `SectionHeading` | eyebrow (small caps, muted/pink) + title + optional accent word in `font-serif italic` |
-| `Button` | variants `primary` (pink bg, obsidian text), `secondary` (border), `ghost`; sizes `sm/md/lg`; renders `<a>`/`next/link` when `href` given; min touch target 44px; hover = subtle glow (`shadow-glow`), never layout shift |
-| `Card` | `bg-surface`, `border-border`, `rounded-card`; hover lift via transform |
-| `Tag` / `FilterChip` | pill; `FilterChip` has `aria-pressed`/`aria-current`, pink when active |
-| `Field` set | `Label`, `Input`, `Textarea`, `Select`, `FieldError`; label always visible, error linked via `aria-describedby`, `aria-invalid` |
-| `Wordmark`, `Monogram` | SVG/text components. **Placeholder until logo approval** (comment `// PLACEHOLDER — pending logo approval`). Must work in monochrome and at 16px |
-| `Navbar` + `MobileMenu` | See 5.2 |
-| `Footer` | See 5.2 |
-| `Reveal`, `Stagger` | client components in `components/motion/` |
+| Component               | Spec                                                                                                                                                                                                                      |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Container`             | max-w ~1280px, responsive horizontal padding                                                                                                                                                                              |
+| `Section`               | vertical rhythm (`py-24 md:py-32`), optional `id`, `aria-labelledby`                                                                                                                                                      |
+| `SectionHeading`        | eyebrow (small caps, muted/pink) + title + optional accent word in `font-serif italic`                                                                                                                                    |
+| `Button`                | variants `primary` (pink bg, obsidian text), `secondary` (border), `ghost`; sizes `sm/md/lg`; renders `<a>`/`next/link` when `href` given; min touch target 44px; hover = subtle glow (`shadow-glow`), never layout shift |
+| `Card`                  | `bg-surface`, `border-border`, `rounded-card`; hover lift via transform                                                                                                                                                   |
+| `Tag` / `FilterChip`    | pill; `FilterChip` has `aria-pressed`/`aria-current`, pink when active                                                                                                                                                    |
+| `Field` set             | `Label`, `Input`, `Textarea`, `Select`, `FieldError`; label always visible, error linked via `aria-describedby`, `aria-invalid`                                                                                           |
+| `Wordmark`, `Monogram`  | SVG/text components. **Placeholder until logo approval** (comment `// PLACEHOLDER — pending logo approval`). Must work in monochrome and at 16px                                                                          |
+| `Navbar` + `MobileMenu` | See 5.2                                                                                                                                                                                                                   |
+| `Footer`                | See 5.2                                                                                                                                                                                                                   |
+| `Reveal`, `Stagger`     | client components in `components/motion/`                                                                                                                                                                                 |
 
 **Favicon:** `src/app/icon.svg` = monogram.
 
 ### 4.1 `/design-system` page
 
 Dev/review page showing: palette swatches with hex + usage, type scale, buttons (all variants/states, incl. focus + disabled), cards, chips, form fields (incl. error state), wordmark/monogram, motion demo (`Reveal`), gradient sample.
+
 - `robots: { index: false }`, excluded from sitemap.
 - In production return `notFound()` unless `process.env.NEXT_PUBLIC_SHOW_DESIGN_SYSTEM === 'true'`.
 
 ### Phase 1 acceptance criteria
+
 - [ ] All tokens exist in CSS; no raw hex values in components (only semantic classes).
 - [ ] `/design-system` renders every primitive in every state.
 - [ ] Tab through the page: every control has a visible pink focus ring.
@@ -335,36 +372,48 @@ This is the **single contract** between pages, the local seed and the Sanity ada
 
 ```ts
 export type ServiceSlug =
-  | 'creative-direction' | 'digital-growth' | 'digital-development' | 'ai-intelligence';
+  | "creative-direction"
+  | "digital-growth"
+  | "digital-development"
+  | "ai-intelligence";
 
-export type ProjectCategory = 'branding' | 'social-media' | 'web-development' | 'systems' | 'ai';
+export type ProjectCategory =
+  "branding" | "social-media" | "web-development" | "systems" | "ai";
 
 export interface ImageAsset {
-  src: string; alt: string; width: number; height: number; blurDataURL?: string;
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  blurDataURL?: string;
 }
 
-export interface VerifiedResult { label: string; value: string; note?: string }
+export interface VerifiedResult {
+  label: string;
+  value: string;
+  note?: string;
+}
 
 export interface Project {
   id: string;
   slug: string;
   clientName: string;
   title: string;
-  summary: string;                 // card blurb
+  summary: string; // card blurb
   categories: ProjectCategory[];
   services: ServiceSlug[];
   coverImage: ImageAsset;
   gallery: (ImageAsset & { caption?: string })[];
   featured: boolean;
   order: number;
-  publishedAt: string;             // ISO
+  publishedAt: string; // ISO
   caseStudy: {
-    overview: string;              // paragraphs separated by blank line
+    overview: string; // paragraphs separated by blank line
     challenge: string;
     objectives: string[];
     approach: string;
     deliverables: string[];
-    results: VerifiedResult[];     // ONLY verified results; empty array hides the block
+    results: VerifiedResult[]; // ONLY verified results; empty array hides the block
   };
   testimonial?: { quote: string; author: string; role?: string };
   relatedSlugs?: string[];
@@ -373,11 +422,11 @@ export interface Project {
 
 export interface Service {
   slug: ServiceSlug;
-  number: string;                  // '01'..'04'
+  number: string; // '01'..'04'
   title: string;
   tagline: string;
-  problem: string;                 // business problem addressed
-  provides: string[];              // what ATELIER provides
+  problem: string; // business problem addressed
+  provides: string[]; // what ATELIER provides
   deliverables: string[];
   process: { title: string; description: string }[];
   order: number;
@@ -385,12 +434,21 @@ export interface Service {
 }
 
 export interface TeamMember {
-  id: string; name: string; role: string; bio: string; photo?: ImageAsset; order: number;
+  id: string;
+  name: string;
+  role: string;
+  bio: string;
+  photo?: ImageAsset;
+  order: number;
 }
 
 export interface SiteSettings {
-  agencyName: string; tagline: string; description: string;
-  contactEmail: string; phone?: string; address?: string;
+  agencyName: string;
+  tagline: string;
+  description: string;
+  contactEmail: string;
+  phone?: string;
+  address?: string;
   socials: { platform: string; url: string }[];
   studio: { story: string; philosophy: string; principles: string[] };
 }
@@ -410,6 +468,7 @@ getProjectsByService(slug: ServiceSlug): Promise<Project[]>
 getTeam(): Promise<TeamMember[]>
 getAllSlugs(): Promise<{ projects: string[]; services: string[] }>
 ```
+
 - Implementation selected by `CONTENT_SOURCE`. **Throw at startup** if `CONTENT_SOURCE=local` and `VERCEL_ENV=production` (placeholder data must never ship).
 - Every list function returns only published, non-archived items, sorted by `order`.
 - All pages must **hide any section whose data is empty** (no empty headings, no fake fillers).
@@ -417,11 +476,12 @@ getAllSlugs(): Promise<{ projects: string[]; services: string[] }>
 ### 5.3 Site config
 
 `src/config/site.ts`: name, tagline (`Ideas. Crafted into impact.`), description, url, `pillars` array (see Open Questions Q4), social links (empty until provided).
-`src/config/nav.ts`: Work · Services · Labs *(flag)* · Studio · Contact + persistent CTA "Start a project" → `/contact`.
+`src/config/nav.ts`: Work · Services · Labs _(flag)_ · Studio · Contact + persistent CTA "Start a project" → `/contact`.
 
 ### 5.4 Layout chrome
 
 **Navbar**
+
 - Sticky, transparent over hero → solid `bg-bg/80 backdrop-blur` after scroll (IntersectionObserver sentinel, not scroll listener).
 - Wordmark left, links center/right, pink CTA button right. Active link = pink underline via `usePathname`.
 - Mobile (<`md`): button opens `MobileMenu` using native `<dialog>` + `showModal()` (built-in focus trap, `Esc` to close). Large links, ≥44px targets, closes on navigation.
@@ -433,64 +493,80 @@ getAllSlugs(): Promise<{ projects: string[]; services: string[] }>
 
 ### 6.1 Home `/` (blueprint §5, in this order)
 
-| # | Section | Technical notes |
-|---|---|---|
-| 01 | **Hero** | H1 "Ideas, crafted into impact." (accent word in Playfair italic). Supporting copy + CTAs **Explore our work** (→ `/work`) and **Discover our studio** (→ `/studio`). Staggered entrance (Motion); content is in the HTML and readable immediately — **no blocking intro**. `HeroVisual` = CSS/SVG fallback (radial pink glow + layered gradient shapes + subtle parallax-free float). Optional 3D in C12 |
-| 02 | **Studio statement** | "We believe great work happens when creative thinking meets intelligent technology." + pillars from `config.pillars`. Editorial layout, `Reveal` |
-| 03 | **Selected works** | `getFeaturedProjects(6)` → `ProjectCard` grid (large/small alternating layout on `lg`). Link "View all work" → `/work`. Hidden if empty |
-| 04 | **Services** | 4 `ServiceCard`s (number, title, 1-line tagline) → `/services/[slug]` |
-| 05 | Labs teaser | **Only if `features.labs`** — otherwise not rendered |
-| 06 | Intelligence teaser | **Only if `features.intelligence`** |
-| 07 | **Studio teaser** | Short philosophy + link to `/studio` |
-| 08 | **Final CTA** | "Have something in mind? Let's make it happen." + copy + **Start a project** / **Talk to our team** (→ `/contact`) |
+| #   | Section              | Technical notes                                                                                                                                                                                                                                                                                                                                                                                           |
+| --- | -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 01  | **Hero**             | H1 "Ideas, crafted into impact." (accent word in Playfair italic). Supporting copy + CTAs **Explore our work** (→ `/work`) and **Discover our studio** (→ `/studio`). Staggered entrance (Motion); content is in the HTML and readable immediately — **no blocking intro**. `HeroVisual` = CSS/SVG fallback (radial pink glow + layered gradient shapes + subtle parallax-free float). Optional 3D in C12 |
+| 02  | **Studio statement** | "We believe great work happens when creative thinking meets intelligent technology." + pillars from `config.pillars`. Editorial layout, `Reveal`                                                                                                                                                                                                                                                          |
+| 03  | **Selected works**   | `getFeaturedProjects(6)` → `ProjectCard` grid (large/small alternating layout on `lg`). Link "View all work" → `/work`. Hidden if empty                                                                                                                                                                                                                                                                   |
+| 04  | **Services**         | 4 `ServiceCard`s (number, title, 1-line tagline) → `/services/[slug]`                                                                                                                                                                                                                                                                                                                                     |
+| 05  | Labs teaser          | **Only if `features.labs`** — otherwise not rendered                                                                                                                                                                                                                                                                                                                                                      |
+| 06  | Intelligence teaser  | **Only if `features.intelligence`**                                                                                                                                                                                                                                                                                                                                                                       |
+| 07  | **Studio teaser**    | Short philosophy + link to `/studio`                                                                                                                                                                                                                                                                                                                                                                      |
+| 08  | **Final CTA**        | "Have something in mind? Let's make it happen." + copy + **Start a project** / **Talk to our team** (→ `/contact`)                                                                                                                                                                                                                                                                                        |
 
 ### 6.2 `/work`
+
 - Server component reads `searchParams.category`; validates against `ProjectCategory`; invalid → treat as `all`.
 - Filter chips: All · Branding · Social Media · Web Development · Systems · AI. Chips are `<Link>`s to `?category=...` (shareable, no client state needed) with `aria-current`.
 - `ProjectCard`: cover image (`next/image`, correct `sizes`), client name, category tags, services delivered, optional verified result.
 - Empty state for a category with no projects.
 
 ### 6.3 `/work/[slug]` (case study)
+
 - `generateStaticParams` from `getAllSlugs()`; `generateMetadata` (title, description, OG image = cover); unknown slug → `notFound()`.
-- Sections in blueprint order: 1 overview · 2 challenge · 3 objectives · 4 approach · 5 services & deliverables · 6 gallery · 7 verified results *(hidden if empty)* · 8 related projects + inquiry CTA (`/contact?service=<slug>`).
+- Sections in blueprint order: 1 overview · 2 challenge · 3 objectives · 4 approach · 5 services & deliverables · 6 gallery · 7 verified results _(hidden if empty)_ · 8 related projects + inquiry CTA (`/contact?service=<slug>`).
 - Testimonial block only if present.
 - Gallery: responsive grid, images lazy, alt required.
 
 ### 6.4 `/services` and `/services/[slug]`
+
 - Overview: 4 departments, each with its bullet capabilities (blueprint §5, Section 04).
 - Detail page: problem addressed · what ATELIER provides · deliverables · process (steps) · relevant case studies (`getProjectsByService`) · CTA → `/contact?service=<slug>`.
 - Seed copy for the problem/process is **DRAFT** and must carry `// DRAFT COPY — agency to approve`.
 
 ### 6.5 `/studio` (About)
+
 Agency story, philosophy, principles, team grid (**hidden when `getTeam()` is empty**), working process. No fabricated profiles.
 
 ### 6.6 `/contact`
+
 Basic inquiry form now; the full guided discovery flow is Phase 6 and reuses the same schema.
 
 **Schema (`src/lib/validation/inquiry.ts`)**
 
 ```ts
-import { z } from 'zod';
+import { z } from "zod";
 
 export const inquirySchema = z.object({
   name: z.string().trim().min(2).max(100),
   email: z.string().trim().email().max(200),
   company: z.string().trim().max(150).optional(),
   businessType: z.string().trim().max(100).optional(),
-  services: z.array(z.enum([
-    'creative-direction','digital-growth','digital-development','ai-intelligence',
-  ])).max(4).default([]),
+  services: z
+    .array(
+      z.enum([
+        "creative-direction",
+        "digital-growth",
+        "digital-development",
+        "ai-intelligence",
+      ]),
+    )
+    .max(4)
+    .default([]),
   message: z.string().trim().min(20).max(4000),
   budget: z.string().trim().max(100).optional(),
   timeline: z.string().trim().max(100).optional(),
   links: z.string().trim().max(500).optional(),
-  consent: z.literal(true, { errorMap: () => ({ message: 'Please accept the privacy policy.' }) }),
-  website: z.string().max(0).optional(),   // honeypot — must be empty
+  consent: z.literal(true, {
+    errorMap: () => ({ message: "Please accept the privacy policy." }),
+  }),
+  website: z.string().max(0).optional(), // honeypot — must be empty
 });
 export type InquiryInput = z.infer<typeof inquirySchema>;
 ```
 
 **Server Action (`src/lib/actions/submit-inquiry.ts`, `'use server'`)**
+
 1. Parse `FormData` with `inquirySchema`; on failure return `{ ok:false, fieldErrors }`.
 2. If honeypot filled → return `{ ok:true }` silently (don't tip off bots).
 3. Rate limit by IP (e.g., 5 per hour) when Upstash env exists; on limit return a friendly error.
@@ -500,6 +576,7 @@ export type InquiryInput = z.infer<typeof inquirySchema>;
 **UI:** `useActionState` (or `useFormState` per installed React), inline field errors, `aria-live="polite"` status region, disabled submit while pending, success state replaces the form. `?service=` query param preselects the service checkbox. **No file uploads in this phase.**
 
 ### 6.7 Supporting pages & metadata
+
 - `/privacy`, `/terms`: structured stubs with `TODO(legal)` headings — the agency supplies legal text. Footer links must work.
 - `not-found.tsx` and `error.tsx` styled to the brand with a way home.
 - `app/layout.tsx` metadata: `metadataBase`, title template `%s — ATELIER`, description, OG/Twitter defaults.
@@ -513,13 +590,15 @@ export type InquiryInput = z.infer<typeof inquirySchema>;
 
 **Accessibility:** one `<h1>` per page, ordered headings, landmarks (`header/nav/main/footer`), skip link, labelled form controls, alt text on all content images (decorative = `alt=""`), no color-only state, keyboard-operable menu and filters.
 **Performance (targets, measured on mobile profile):**
+
 - Home LCP < 2.5s; CLS < 0.1; INP < 200ms.
 - Hero image/visual is the only `priority` image.
 - No 3D/heavy JS in the initial bundle.
 - Images via `next/image` (AVIF/WebP), explicit `sizes`, blur placeholders where available.
-**Responsive:** desktop editorial layouts; tablet simplified grids; mobile concise content and no heavy effects.
+  **Responsive:** desktop editorial layouts; tablet simplified grids; mobile concise content and no heavy effects.
 
 ### C12 (optional, do last) — Hero 3D scene
+
 - Component `HeroScene` loaded with `next/dynamic(() => import(...), { ssr: false })`.
 - Render only when **all** hold: `features.hero3d`, viewport ≥ `md`, no `prefers-reduced-motion`, not `navigator.connection.saveData`, WebGL available.
 - Otherwise render the static `HeroVisual` fallback. Must not delay LCP: mount after first paint (`requestIdleCallback`).
@@ -527,6 +606,7 @@ export type InquiryInput = z.infer<typeof inquirySchema>;
 - If it cannot hit performance targets, **leave the flag off** and ship the fallback.
 
 ### Phase 2 acceptance criteria
+
 - [ ] All routes in 2.4 render with local seed data; flagged routes 404.
 - [ ] `/work?category=ai` filters server-side; invalid category falls back to all.
 - [ ] Case study page shows all 8 blueprint blocks, hiding empty ones.
@@ -542,6 +622,7 @@ export type InquiryInput = z.infer<typeof inquirySchema>;
 ## 8. Sanity integration
 
 ### 8.1 Setup
+
 1. Create a Sanity project; datasets: `development` (dev/seed) and `production`.
 2. Add `sanity.config.ts` / `sanity.cli.ts`; embed Studio at **`/cms`** (`basePath: '/cms'`) in `src/app/(cms)/cms/[[...tool]]/page.tsx` following the installed `next-sanity` README. This route group has **no** site Navbar/Footer.
 3. In Sanity project settings add CORS origins (localhost + production domain, with credentials).
@@ -552,26 +633,26 @@ export type InquiryInput = z.infer<typeof inquirySchema>;
 
 **`project`**
 
-| Field | Type | Rules |
-|---|---|---|
-| `title` | string | required |
-| `slug` | slug (from title) | required, unique |
-| `clientName` | string | required |
-| `summary` | text (≤ 220 chars) | required |
-| `categories` | array of string (list: branding, social-media, web-development, systems, ai) | min 1 |
-| `services` | array of references → `service` | min 1 |
-| `coverImage` | image (hotspot) + required `alt` | required |
-| `gallery` | array of image + `alt` (required) + `caption` | |
-| `caseStudy.overview` / `challenge` / `approach` | text | overview required |
-| `caseStudy.objectives` / `deliverables` | array of string | |
-| `results` | array of `{label, value, source}` | **`source` required** (where the number was verified) |
-| `testimonial` | `{quote, author, role}` | optional; all-or-nothing |
-| `relatedProjects` | array of references → `project` | max 3 |
-| `featured` | boolean | default false |
-| `order` | number | default 100 |
-| `publishedAt` | datetime | default now |
-| `status` | string: `active` \| `archived` | default `active` (**archive** = soft-hide) |
-| `clientPermissionConfirmed` | boolean | **Validation: must be `true` to publish** (errors block publish). Description: "Client has approved public display of name, materials and any results." |
+| Field                                           | Type                                                                         | Rules                                                                                                                                                   |
+| ----------------------------------------------- | ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `title`                                         | string                                                                       | required                                                                                                                                                |
+| `slug`                                          | slug (from title)                                                            | required, unique                                                                                                                                        |
+| `clientName`                                    | string                                                                       | required                                                                                                                                                |
+| `summary`                                       | text (≤ 220 chars)                                                           | required                                                                                                                                                |
+| `categories`                                    | array of string (list: branding, social-media, web-development, systems, ai) | min 1                                                                                                                                                   |
+| `services`                                      | array of references → `service`                                              | min 1                                                                                                                                                   |
+| `coverImage`                                    | image (hotspot) + required `alt`                                             | required                                                                                                                                                |
+| `gallery`                                       | array of image + `alt` (required) + `caption`                                |                                                                                                                                                         |
+| `caseStudy.overview` / `challenge` / `approach` | text                                                                         | overview required                                                                                                                                       |
+| `caseStudy.objectives` / `deliverables`         | array of string                                                              |                                                                                                                                                         |
+| `results`                                       | array of `{label, value, source}`                                            | **`source` required** (where the number was verified)                                                                                                   |
+| `testimonial`                                   | `{quote, author, role}`                                                      | optional; all-or-nothing                                                                                                                                |
+| `relatedProjects`                               | array of references → `project`                                              | max 3                                                                                                                                                   |
+| `featured`                                      | boolean                                                                      | default false                                                                                                                                           |
+| `order`                                         | number                                                                       | default 100                                                                                                                                             |
+| `publishedAt`                                   | datetime                                                                     | default now                                                                                                                                             |
+| `status`                                        | string: `active` \| `archived`                                               | default `active` (**archive** = soft-hide)                                                                                                              |
+| `clientPermissionConfirmed`                     | boolean                                                                      | **Validation: must be `true` to publish** (errors block publish). Description: "Client has approved public display of name, materials and any results." |
 
 **`service`**: `title`, `slug` (constrained to the 4 `ServiceSlug`s via list/`options.list`), `number`, `tagline`, `problem`, `provides[]`, `deliverables[]`, `process[{title,description}]`, `order`, `visible`.
 **`teamMember`**: `name`, `role`, `bio`, `photo` (+alt), `order`, `visible`.
@@ -580,23 +661,28 @@ export type InquiryInput = z.infer<typeof inquirySchema>;
 Studio desk structure: Site Settings (singleton) · Projects (grouped: Active / Archived) · Services · Team.
 
 ### 8.3 Data layer
+
 - `sanity/lib/queries.ts`: GROQ with **explicit projections** (no `...`), filtering `status != "archived" && clientPermissionConfirmed == true`.
 - `src/lib/content/mappers.ts`: map Sanity documents → the types in 5.1. **Pages remain untouched.**
 - Images: `@sanity/image-url` builder → produce `ImageAsset` with width/height from asset metadata; add `cdn.sanity.io` to `images.remotePatterns` in `next.config`.
 - Results are mapped only if `source` is present.
 
 ### 8.4 Freshness & preview
-- **Preferred:** follow the installed `next-sanity` docs for live content + Draft Mode (`defineLive` / `sanityFetch`). 
+
+- **Preferred:** follow the installed `next-sanity` docs for live content + Draft Mode (`defineLive` / `sanityFetch`).
 - **Fallback:** tag-based caching + webhook `POST /api/revalidate` that verifies the Sanity signature using `SANITY_REVALIDATE_SECRET` (`parseBody` from `next-sanity/webhook`) and revalidates tags (`project`, `service`, `team`, `settings`). Use the `revalidateTag` signature of the installed Next.js version.
 - Draft Mode routes `/api/draft-mode/enable|disable` guarded by a secret/validated token. Preview uses `SANITY_API_READ_TOKEN` server-side only.
 
 ### 8.5 Seed (dev only)
+
 `scripts/seed-sanity-dev.ts` may import the local placeholder content into the **`development`** dataset for UI testing. It must refuse to run against `production`.
 
 ### 8.6 Explicitly NOT in Sanity
+
 Leads/inquiries, visitor data, AI knowledge-base embeddings. Those go to Postgres (Phase 5–6) so PII and vectors stay out of the CMS.
 
 ### Phase 3 acceptance criteria
+
 - [ ] A non-developer editor can: create a project, upload cover + gallery, fill case study, tick permission, publish → it appears on `/work` and `/work/[slug]` within seconds.
 - [ ] Unticked permission → **cannot publish**.
 - [ ] Archive → disappears from `/work`, home, sitemap, related lists, and service pages; direct URL → 404.
@@ -613,12 +699,14 @@ Leads/inquiries, visitor data, AI knowledge-base embeddings. Those go to Postgre
 ## 9. Execution checklist (agent order)
 
 ### Group A — Setup
+
 - [ ] A1 Scaffold (2.1), install deps (2.2), scripts, `.nvmrc`, Prettier
 - [ ] A2 Folder structure (2.4), `.env.example`, `env.ts`, feature flags
 - [ ] A3 Create `docs/DECISIONS.md`
 - [ ] A4 Copy blueprint + this spec + Phase 4 study into `docs/`
 
 ### Group B — Phase 1
+
 - [ ] B1 `globals.css` tokens, fonts, `MotionConfig`
 - [ ] B2 `lib/motion.ts`, `Reveal`, `Stagger`
 - [ ] B3 `Container`, `Section`, `SectionHeading`, `Button`, `Card`, `Tag`, `FilterChip`
@@ -629,6 +717,7 @@ Leads/inquiries, visitor data, AI knowledge-base embeddings. Those go to Postgre
 - [ ] **Gate B:** Phase 1 acceptance criteria ✅
 
 ### Group C — Phase 2
+
 - [ ] C1 `types/content.ts`
 - [ ] C2 Local seed (clearly placeholder) + `lib/content/local.ts` + `index.ts` adapter switch + prod guard
 - [ ] C3 `config/site.ts`, `nav.ts`
@@ -640,10 +729,11 @@ Leads/inquiries, visitor data, AI knowledge-base embeddings. Those go to Postgre
 - [ ] C9 Inquiry schema + Server Action + `/contact` form
 - [ ] C10 `/privacy`, `/terms`, `not-found`, `error`
 - [ ] C11 Metadata, `robots`, `sitemap`, OG image, JSON-LD
-- [ ] C12 *(optional)* Hero 3D behind flag
+- [ ] C12 _(optional)_ Hero 3D behind flag
 - [ ] **Gate C:** Phase 2 acceptance criteria ✅
 
 ### Group D — Phase 3
+
 - [ ] D1 Sanity project, config, embedded `/cms`
 - [ ] D2 Schemas + validations (8.2) + desk structure
 - [ ] D3 Queries, client, image helper, mappers, `lib/content/sanity.ts`
@@ -653,6 +743,7 @@ Leads/inquiries, visitor data, AI knowledge-base embeddings. Those go to Postgre
 - [ ] **Gate D:** Phase 3 acceptance criteria ✅
 
 ### Stop-and-ask triggers
+
 Ask the human before: adding unlisted dependencies · changing the route map · writing any real client/team/metric content · enabling a feature flag · touching anything in Phases 4–7.
 
 ---
@@ -680,13 +771,13 @@ CONTENT_SOURCE=sanity npm run build     # PowerShell: $env:CONTENT_SOURCE="sanit
 
 ## 12. Open questions & assumptions (human decides)
 
-| # | Question | Assumption used until answered |
-|---|---|---|
-| Q1 | Is **ATELIER** the final, cleared agency name and is the logo approved? | logo placeholder |
-| Q2 | Do you have real client projects you have permission to show publicly? | No. Use clearly fake sample content for local dev and previews; production is blocked from using it until real content is entered in Sanity |
-| Q3 | Domain, email provider and sender address? | Resend + verified domain later |
-| Q4 | Naming mismatch in blueprint: studio pillars are *Strategy · Creativity · Development · Intelligence*, services are *Creative Direction · Digital Growth · Digital Development · AI & Intelligence*, positioning says *Creativity · Growth · Technology · Intelligence*. Which set is the public language? | Pillars in `config.pillars`, easy to change |
-| Q5 | Hero tagline punctuation: "Ideas. Crafted into impact." (brand tagline) vs "Ideas, crafted into impact." (hero H1) | Tagline in footer/meta, hero H1 with comma |
-| Q6 | Publish pricing/budget ranges? | No pricing shown; budget is free text |
-| Q7 | Who needs CMS access and at what permission level? | Editors via Sanity built-in roles |
-| Q8 | Analytics tool (privacy-friendly) and cookie policy? | Deferred to Phase 7 |
+| #   | Question                                                                                                                                                                                                                                                                                                   | Assumption used until answered                                                                                                              |
+| --- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| Q1  | Is **ATELIER** the final, cleared agency name and is the logo approved?                                                                                                                                                                                                                                    | logo placeholder                                                                                                                            |
+| Q2  | Do you have real client projects you have permission to show publicly?                                                                                                                                                                                                                                     | No. Use clearly fake sample content for local dev and previews; production is blocked from using it until real content is entered in Sanity |
+| Q3  | Domain, email provider and sender address?                                                                                                                                                                                                                                                                 | Resend + verified domain later                                                                                                              |
+| Q4  | Naming mismatch in blueprint: studio pillars are _Strategy · Creativity · Development · Intelligence_, services are _Creative Direction · Digital Growth · Digital Development · AI & Intelligence_, positioning says _Creativity · Growth · Technology · Intelligence_. Which set is the public language? | Pillars in `config.pillars`, easy to change                                                                                                 |
+| Q5  | Hero tagline punctuation: "Ideas. Crafted into impact." (brand tagline) vs "Ideas, crafted into impact." (hero H1)                                                                                                                                                                                         | Tagline in footer/meta, hero H1 with comma                                                                                                  |
+| Q6  | Publish pricing/budget ranges?                                                                                                                                                                                                                                                                             | No pricing shown; budget is free text                                                                                                       |
+| Q7  | Who needs CMS access and at what permission level?                                                                                                                                                                                                                                                         | Editors via Sanity built-in roles                                                                                                           |
+| Q8  | Analytics tool (privacy-friendly) and cookie policy?                                                                                                                                                                                                                                                       | Deferred to Phase 7                                                                                                                         |

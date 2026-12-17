@@ -12,7 +12,7 @@ established brands\
 **Status:** Initial approved direction --- ready for visual design and
 implementation planning
 
-------------------------------------------------------------------------
+---
 
 # 1. Project Vision
 
@@ -23,14 +23,14 @@ The website should not feel like a traditional agency portfolio or a
 static company brochure. It should be an interactive digital experience
 that:
 
--   Establishes trust through real client work and completed projects.
--   Clearly communicates the agency's creative, marketing, and
-    technology capabilities.
--   Demonstrates those capabilities through useful interactive
-    experiences.
--   Uses AI to help visitors understand services and discover relevant
-    solutions.
--   Converts interested visitors into qualified project inquiries.
+- Establishes trust through real client work and completed projects.
+- Clearly communicates the agency's creative, marketing, and
+  technology capabilities.
+- Demonstrates those capabilities through useful interactive
+  experiences.
+- Uses AI to help visitors understand services and discover relevant
+  solutions.
+- Converts interested visitors into qualified project inquiries.
 
 **Core principle:** The website itself should be one of ATELIER's
 strongest portfolio pieces.
@@ -63,24 +63,26 @@ Alternative messaging: - Where creativity meets technology. - Designing
 what's next. - Creative thinking. Intelligent execution. - Built on
 ideas. Driven by innovation.
 
-------------------------------------------------------------------------
+---
 
 # 2. Brand Personality and Voice
 
-  Attribute          Direction
-  ------------------ --------------------------------------------------
-  Personality        Sophisticated, innovative, confident, thoughtful
-  Tone               Intelligent, direct, creative, approachable
-  Visual character   Premium, cinematic, minimal, experimental
-  Audience           All types of businesses
-  Experience         Immersive but easy to navigate
-  Communication      Clear business value, not technical jargon
+Attribute Direction
+
+---
+
+Personality Sophisticated, innovative, confident, thoughtful
+Tone Intelligent, direct, creative, approachable
+Visual character Premium, cinematic, minimal, experimental
+Audience All types of businesses
+Experience Immersive but easy to navigate
+Communication Clear business value, not technical jargon
 
 ATELIER should feel premium without being intimidating. The visual
 identity can be bold, but the messaging should remain approachable to
 small businesses as well as established brands.
 
-------------------------------------------------------------------------
+---
 
 # 3. Visual Identity
 
@@ -91,46 +93,49 @@ should create contrast and identity without overwhelming the interface.
 
 Recommended starting palette:
 
-  -----------------------------------------------------------------------
-  Color                   Hex                     Usage
-  ----------------------- ----------------------- -----------------------
-  Obsidian                `#101010`               Main page background
+---
 
-  Deep Graphite           `#19171B`               Cards and secondary
-                                                  surfaces
+Color Hex Usage
 
-  Charcoal                `#242127`               Elevated panels and
-                                                  borders
+---
 
-  Electric Pink           `#FF4FA3`               Primary accent, active
-                                                  states, highlights
+Obsidian `#101010` Main page background
 
-  Hot Rose                `#FF2D7A`               Small emphasis,
-                                                  gradients, hover
-                                                  details
+Deep Graphite `#19171B` Cards and secondary
+surfaces
 
-  Soft Blush              `#FFB6D5`               Subtle highlights and
-                                                  secondary accent
+Charcoal `#242127` Elevated panels and
+borders
 
-  Warm Ivory              `#F5F1F2`               Primary text
+Electric Pink `#FF4FA3` Primary accent, active
+states, highlights
 
-  Muted Grey              `#969096`               Secondary text
+Hot Rose `#FF2D7A` Small emphasis,
+gradients, hover
+details
 
-  Soft Silver             `#D5CFD3`               Dividers and restrained
-                                                  details
-  -----------------------------------------------------------------------
+Soft Blush `#FFB6D5` Subtle highlights and
+secondary accent
+
+Warm Ivory `#F5F1F2` Primary text
+
+Muted Grey `#969096` Secondary text
+
+Soft Silver `#D5CFD3` Dividers and restrained
+details
+-----------------------------------------------------------------------
 
 ### Color usage principles
 
--   Keep approximately 75--85% of the experience dark or neutral.
--   Use electric pink for important actions, selected navigation, active
-    states, and small visual accents.
--   Use pink gradients sparingly, especially in hero artwork and
-    interactive demonstrations.
--   Avoid making every button, heading, border, and icon pink.
--   Maintain readable contrast and accessible text sizes.
--   Use soft blush for restrained secondary details rather than
-    introducing multiple competing accent colors.
+- Keep approximately 75--85% of the experience dark or neutral.
+- Use electric pink for important actions, selected navigation, active
+  states, and small visual accents.
+- Use pink gradients sparingly, especially in hero artwork and
+  interactive demonstrations.
+- Avoid making every button, heading, border, and icon pink.
+- Maintain readable contrast and accessible text sizes.
+- Use soft blush for restrained secondary details rather than
+  introducing multiple competing accent colors.
 
 Suggested gradient:
 
@@ -138,18 +143,21 @@ Suggested gradient:
 
 ## 3.2 Typography
 
-  -----------------------------------------------------------------------
-  Role                    Recommended font        Usage
-  ----------------------- ----------------------- -----------------------
-  Display                 Space Grotesk           Hero headings and
-                                                  section titles
+---
 
-  Body                    Inter                   Paragraphs,
-                                                  descriptions, UI
+Role Recommended font Usage
 
-  Editorial accent        Playfair Display Italic Occasional expressive
-                                                  phrases
-  -----------------------------------------------------------------------
+---
+
+Display Space Grotesk Hero headings and
+section titles
+
+Body Inter Paragraphs,
+descriptions, UI
+
+Editorial accent Playfair Display Italic Occasional expressive
+phrases
+-----------------------------------------------------------------------
 
 Typography should be confident and spacious. Use oversized headlines
 selectively, clear body copy, and consistent spacing.
@@ -158,16 +166,16 @@ selectively, clear body copy, and consistent spacing.
 
 Recommended logo system:
 
--   Primary logo: custom ATELIER wordmark.
--   Secondary mark: distinctive A monogram.
--   Favicon: A monogram.
--   Social avatar: A monogram or compact wordmark.
--   Loading and transition states: restrained animated logo.
+- Primary logo: custom ATELIER wordmark.
+- Secondary mark: distinctive A monogram.
+- Favicon: A monogram.
+- Social avatar: A monogram or compact wordmark.
+- Loading and transition states: restrained animated logo.
 
 Avoid an overly complicated symbol. The identity should remain
 recognizable in monochrome and at small sizes.
 
-------------------------------------------------------------------------
+---
 
 # 4. Overall Website Experience
 
@@ -175,31 +183,31 @@ The website should feel like entering a premium digital creative studio.
 
 ### Experience principles
 
--   Dark, cinematic visual foundation.
--   Strong editorial typography and large project imagery.
--   Smooth, purposeful transitions.
--   Subtle 3D elements and motion, not constant animation.
--   Clear navigation and responsive layouts.
--   Real work and business outcomes take priority over visual effects.
--   Interactive features should demonstrate actual capabilities.
--   Fast loading and accessible controls across devices.
+- Dark, cinematic visual foundation.
+- Strong editorial typography and large project imagery.
+- Smooth, purposeful transitions.
+- Subtle 3D elements and motion, not constant animation.
+- Clear navigation and responsive layouts.
+- Real work and business outcomes take priority over visual effects.
+- Interactive features should demonstrate actual capabilities.
+- Fast loading and accessible controls across devices.
 
 ## Main navigation
 
 Suggested desktop navigation:
 
--   ATELIER logo
--   Work
--   Services
--   Labs
--   Studio
--   Contact
--   Optional persistent "Start a project" CTA
+- ATELIER logo
+- Work
+- Services
+- Labs
+- Studio
+- Contact
+- Optional persistent "Start a project" CTA
 
 Keep navigation concise. On mobile, use a clear menu with accessible
 touch targets.
 
-------------------------------------------------------------------------
+---
 
 # 5. Homepage Blueprint
 
@@ -261,8 +269,7 @@ verified result or outcome.
 Each project opens a dedicated case study.
 
 **Case study structure:** 1. Client and project overview. 2. Business
-context or challenge. 3. Objectives. 4. ATELIER's strategy and approach.
-5. Services and deliverables. 6. Visual gallery, screenshots, or
+context or challenge. 3. Objectives. 4. ATELIER's strategy and approach. 5. Services and deliverables. 6. Visual gallery, screenshots, or
 campaign assets. 7. Verified results, when available. 8. Related
 projects and inquiry CTA.
 
@@ -279,34 +286,34 @@ Present four service departments:
 
 ### 01. Creative Direction
 
--   Brand identity and visual systems.
--   Graphic design.
--   Creative direction.
--   Content design and visual storytelling.
+- Brand identity and visual systems.
+- Graphic design.
+- Creative direction.
+- Content design and visual storytelling.
 
 ### 02. Digital Growth
 
--   Social media management.
--   Content planning and strategy.
--   Campaign management.
--   Digital marketing.
--   Performance reporting and optimization.
+- Social media management.
+- Content planning and strategy.
+- Campaign management.
+- Digital marketing.
+- Performance reporting and optimization.
 
 ### 03. Digital Development
 
--   Business and marketing websites.
--   E-commerce platforms.
--   Web applications.
--   Custom business systems.
--   Dashboards and integrations.
+- Business and marketing websites.
+- E-commerce platforms.
+- Web applications.
+- Custom business systems.
+- Dashboards and integrations.
 
 ### 04. AI & Intelligence
 
--   AI assistants and chat experiences.
--   Retrieval-Augmented Generation (RAG).
--   Workflow automation.
--   Business process integrations.
--   Intelligent digital tools.
+- AI assistants and chat experiences.
+- Retrieval-Augmented Generation (RAG).
+- Workflow automation.
+- Business process integrations.
+- Intelligent digital tools.
 
 Each service should have an expanded detail view or dedicated page
 showing: - The business problem it addresses. - What ATELIER provides. -
@@ -428,7 +435,7 @@ Include: - ATELIER wordmark. - Short brand statement. - Navigation
 links. - Services. - Contact details and social links. - Copyright. -
 Privacy policy and other required legal links.
 
-------------------------------------------------------------------------
+---
 
 # 6. Project Discovery and Lead Generation
 
@@ -451,29 +458,31 @@ management system. 6. Notify the appropriate team member.
 Do not present AI-generated recommendations as confirmed quotations or
 contractual commitments.
 
-------------------------------------------------------------------------
+---
 
 # 7. Website Architecture and Routes
 
 Recommended route structure:
 
-  Route                Purpose
-  -------------------- -----------------------------------
-  `/`                  Main homepage
-  `/work`              Complete client portfolio
-  `/work/[slug]`       Individual case study
-  `/services`          Service overview
-  `/services/[slug]`   Individual service detail
-  `/labs`              Interactive technology playground
-  `/studio`            About, team, and philosophy
-  `/intelligence`      AI agency consultant
-  `/contact`           Project discovery and inquiries
+Route Purpose
+
+---
+
+`/` Main homepage
+`/work` Complete client portfolio
+`/work/[slug]` Individual case study
+`/services` Service overview
+`/services/[slug]` Individual service detail
+`/labs` Interactive technology playground
+`/studio` About, team, and philosophy
+`/intelligence` AI agency consultant
+`/contact` Project discovery and inquiries
 
 Optional future routes: - `/journal` --- insights, articles, and studio
 updates. - `/privacy` --- privacy policy. - `/terms` --- terms and
 conditions.
 
-------------------------------------------------------------------------
+---
 
 # 8. CMS and Admin Requirements
 
@@ -484,147 +493,150 @@ Recommended admin capabilities:
 
 ## Projects
 
--   Create, edit, publish, and archive projects.
--   Add client and project details.
--   Select project categories and services.
--   Upload cover images and galleries.
--   Add case study content.
--   Add verified results and supporting context.
--   Control featured projects and display order.
+- Create, edit, publish, and archive projects.
+- Add client and project details.
+- Select project categories and services.
+- Upload cover images and galleries.
+- Add case study content.
+- Add verified results and supporting context.
+- Control featured projects and display order.
 
 ## Services
 
--   Manage service departments.
--   Edit descriptions and deliverables.
--   Add related projects.
--   Manage service visibility.
+- Manage service departments.
+- Edit descriptions and deliverables.
+- Add related projects.
+- Manage service visibility.
 
 ## Team and Studio
 
--   Update agency information.
--   Manage team profiles and roles.
--   Update contact and social links.
+- Update agency information.
+- Manage team profiles and roles.
+- Update contact and social links.
 
 ## AI Knowledge Base
 
--   Add and update approved knowledge documents.
--   Re-index changed content.
--   Review the sources used by the assistant.
--   Remove outdated or unauthorized information.
+- Add and update approved knowledge documents.
+- Re-index changed content.
+- Review the sources used by the assistant.
+- Remove outdated or unauthorized information.
 
 ## Inquiries
 
--   View submitted project inquiries.
--   Track inquiry status.
--   Record follow-up notes.
--   Assign inquiries to team members.
--   Export or review leads.
+- View submitted project inquiries.
+- Track inquiry status.
+- Record follow-up notes.
+- Assign inquiries to team members.
+- Export or review leads.
 
 Use role-based access control. Protect admin routes and ensure that
 private client data and internal records are not exposed publicly.
 
-------------------------------------------------------------------------
+---
 
 # 9. Recommended Technology Stack
 
-  -----------------------------------------------------------------------
-  Layer                   Recommended technology  Purpose
-  ----------------------- ----------------------- -----------------------
-  Frontend                Next.js + TypeScript    Main website and
-                                                  application
+---
 
-  Styling                 Tailwind CSS            Responsive design
-                                                  system
+Layer Recommended technology Purpose
 
-  Animation               Framer Motion           UI transitions and
-                                                  interaction
+---
 
-  Advanced motion         GSAP                    Scroll-based and
-                                                  timeline animation, if
-                                                  needed
+Frontend Next.js + TypeScript Main website and
+application
 
-  3D                      Three.js / React Three  Interactive 3D visuals
-                          Fiber                   
+Styling Tailwind CSS Responsive design
+system
 
-  Database                PostgreSQL              Structured application
-                                                  data
+Animation Framer Motion UI transitions and
+interaction
 
-  Backend services        Supabase or custom      Data, authentication,
-                          Node.js services        and APIs
+Advanced motion GSAP Scroll-based and
+timeline animation, if
+needed
 
-  CMS                     Sanity or custom admin  Portfolio and content
-                          CMS                     management
+3D Three.js / React Three Interactive 3D visuals
+Fiber
 
-  AI                      OpenAI API              AI consultant and
-                                                  language generation
+Database PostgreSQL Structured application
+data
 
-  Vector search           pgvector                RAG retrieval
+Backend services Supabase or custom Data, authentication,
+Node.js services and APIs
 
-  Hosting                 Vercel or suitable      Website deployment
-                          managed hosting         
-  -----------------------------------------------------------------------
+CMS Sanity or custom admin Portfolio and content
+CMS management
+
+AI OpenAI API AI consultant and
+language generation
+
+Vector search pgvector RAG retrieval
+
+Hosting Vercel or suitable Website deployment
+managed hosting
+-----------------------------------------------------------------------
 
 ### Architecture guidance
 
--   Avoid using every library just because it is available. Use Framer
-    Motion for most UI animation; add GSAP or Three.js only where the
-    experience needs them.
--   Keep AI calls on the server. Never expose secret API keys in
-    frontend code.
--   Validate and rate-limit public AI and inquiry endpoints.
--   Use environment variables for secrets and environment-specific
-    configuration.
--   Use a CMS or admin system so non-developers can maintain portfolio
-    content.
--   Keep demo data separate from production client data.
--   Add analytics and error monitoring with appropriate privacy
-    controls.
--   Optimize images, fonts, 3D assets, and animation to preserve
-    performance.
--   Make the website responsive, keyboard accessible, and usable with
-    reduced-motion preferences.
+- Avoid using every library just because it is available. Use Framer
+  Motion for most UI animation; add GSAP or Three.js only where the
+  experience needs them.
+- Keep AI calls on the server. Never expose secret API keys in
+  frontend code.
+- Validate and rate-limit public AI and inquiry endpoints.
+- Use environment variables for secrets and environment-specific
+  configuration.
+- Use a CMS or admin system so non-developers can maintain portfolio
+  content.
+- Keep demo data separate from production client data.
+- Add analytics and error monitoring with appropriate privacy
+  controls.
+- Optimize images, fonts, 3D assets, and animation to preserve
+  performance.
+- Make the website responsive, keyboard accessible, and usable with
+  reduced-motion preferences.
 
-------------------------------------------------------------------------
+---
 
 # 10. Functional and Quality Requirements
 
 ## Performance
 
--   Optimize image formats and responsive image sizes.
--   Lazy-load below-the-fold media and heavy demonstrations.
--   Avoid blocking the first meaningful page render with 3D assets.
--   Keep animations smooth without sacrificing mobile performance.
--   Provide static or lightweight fallbacks for advanced visual
-    elements.
+- Optimize image formats and responsive image sizes.
+- Lazy-load below-the-fold media and heavy demonstrations.
+- Avoid blocking the first meaningful page render with 3D assets.
+- Keep animations smooth without sacrificing mobile performance.
+- Provide static or lightweight fallbacks for advanced visual
+  elements.
 
 ## Responsive design
 
--   Desktop: full editorial layouts and richer interactions.
--   Tablet: simplified grids and controlled animation.
--   Mobile: concise content, touch-friendly controls, and reduced 3D
-    complexity.
+- Desktop: full editorial layouts and richer interactions.
+- Tablet: simplified grids and controlled animation.
+- Mobile: concise content, touch-friendly controls, and reduced 3D
+  complexity.
 
 ## Accessibility
 
--   Sufficient color contrast.
--   Semantic headings and navigation.
--   Keyboard-accessible controls.
--   Visible focus states.
--   Meaningful alternative text for images.
--   Reduced-motion support.
--   Form labels and useful validation feedback.
+- Sufficient color contrast.
+- Semantic headings and navigation.
+- Keyboard-accessible controls.
+- Visible focus states.
+- Meaningful alternative text for images.
+- Reduced-motion support.
+- Form labels and useful validation feedback.
 
 ## Security and privacy
 
--   Protect admin access and private project data.
--   Do not expose API keys or internal prompts.
--   Validate form submissions and uploaded files.
--   Apply rate limits to public endpoints.
--   Publish client work only with permission.
--   Disclose relevant AI and data handling practices.
--   Define retention and access policies for inquiry information.
+- Protect admin access and private project data.
+- Do not expose API keys or internal prompts.
+- Validate form submissions and uploaded files.
+- Apply rate limits to public endpoints.
+- Publish client work only with permission.
+- Disclose relevant AI and data handling practices.
+- Define retention and access policies for inquiry information.
 
-------------------------------------------------------------------------
+---
 
 # 11. Development Roadmap
 
@@ -633,80 +645,80 @@ every advanced feature is complete.
 
 ## Phase 1 --- Brand and Design Foundation
 
--   Confirm logo and monogram.
--   Finalize color palette and typography.
--   Establish spacing, buttons, cards, and design tokens.
--   Create responsive homepage visual mockup.
--   Define motion and 3D art direction.
+- Confirm logo and monogram.
+- Finalize color palette and typography.
+- Establish spacing, buttons, cards, and design tokens.
+- Create responsive homepage visual mockup.
+- Define motion and 3D art direction.
 
 **Deliverable:** Approved visual design system and homepage reference.
 
 ## Phase 2 --- Core Website
 
--   Build navigation and homepage.
--   Implement studio statement and services.
--   Build selected works and case study pages.
--   Implement About, Contact, and footer.
--   Ensure responsive behavior and accessibility.
+- Build navigation and homepage.
+- Implement studio statement and services.
+- Build selected works and case study pages.
+- Implement About, Contact, and footer.
+- Ensure responsive behavior and accessibility.
 
 **Deliverable:** Complete public-facing agency website.
 
 ## Phase 3 --- CMS and Portfolio Management
 
--   Implement project and case study management.
--   Add service content management.
--   Add team and studio content management.
--   Add image and gallery management.
--   Implement publishing controls.
+- Implement project and case study management.
+- Add service content management.
+- Add team and studio content management.
+- Add image and gallery management.
+- Implement publishing controls.
 
 **Deliverable:** Agency can maintain its portfolio without developer
 intervention.
 
 ## Phase 4 --- ATELIER LABS
 
--   Build the AI demo.
--   Build the sample dashboard.
--   Build the mini-commerce experience.
--   Build the workflow automation demonstration.
--   Add clear demo labels and navigation.
+- Build the AI demo.
+- Build the sample dashboard.
+- Build the mini-commerce experience.
+- Build the workflow automation demonstration.
+- Add clear demo labels and navigation.
 
 **Deliverable:** Functional demonstrations of the studio's capabilities.
 
 ## Phase 5 --- RAG AI Consultant
 
--   Prepare approved agency knowledge.
--   Implement document ingestion and chunking.
--   Generate and store embeddings.
--   Implement retrieval and grounded responses.
--   Add service and project recommendations.
--   Add safety, rate limiting, and human handoff.
+- Prepare approved agency knowledge.
+- Implement document ingestion and chunking.
+- Generate and store embeddings.
+- Implement retrieval and grounded responses.
+- Add service and project recommendations.
+- Add safety, rate limiting, and human handoff.
 
 **Deliverable:** AI agency consultant grounded in ATELIER's real
 information.
 
 ## Phase 6 --- Project Discovery and Lead Management
 
--   Build guided inquiry flow.
--   Generate inquiry summaries.
--   Store and manage leads.
--   Add notifications and team follow-up workflow.
--   Test validation, privacy, and abuse prevention.
+- Build guided inquiry flow.
+- Generate inquiry summaries.
+- Store and manage leads.
+- Add notifications and team follow-up workflow.
+- Test validation, privacy, and abuse prevention.
 
 **Deliverable:** Working project inquiry and lead management system.
 
 ## Phase 7 --- Optimization and Launch Readiness
 
--   Test across browsers and devices.
--   Optimize performance and media.
--   Verify accessibility.
--   Review SEO metadata and social previews.
--   Test admin permissions and security.
--   Verify analytics and privacy behavior.
--   Obtain approval for all published client materials.
+- Test across browsers and devices.
+- Optimize performance and media.
+- Verify accessibility.
+- Review SEO metadata and social previews.
+- Test admin permissions and security.
+- Verify analytics and privacy behavior.
+- Obtain approval for all published client materials.
 
 **Deliverable:** Production-ready ATELIER website.
 
-------------------------------------------------------------------------
+---
 
 # 12. Content and Assets Needed from the Agency
 
@@ -714,45 +726,45 @@ Before the portfolio can be completed, collect:
 
 ## Brand
 
--   Confirmed agency name and logo approval.
--   Founder or agency story.
--   Official contact details.
--   Social media profiles.
--   Brand and messaging approval.
+- Confirmed agency name and logo approval.
+- Founder or agency story.
+- Official contact details.
+- Social media profiles.
+- Brand and messaging approval.
 
 ## Client work
 
--   List of existing and completed clients.
--   Permission to display each client or project.
--   Project images, screenshots, videos, and campaign assets.
--   Services delivered for each client.
--   Project descriptions and challenges.
--   Verified performance metrics, if available.
--   Testimonials or approved client feedback.
+- List of existing and completed clients.
+- Permission to display each client or project.
+- Project images, screenshots, videos, and campaign assets.
+- Services delivered for each client.
+- Project descriptions and challenges.
+- Verified performance metrics, if available.
+- Testimonials or approved client feedback.
 
 ## Services
 
--   Confirmed service list.
--   Deliverables for each service.
--   Working process.
--   Pricing or quotation policy, if the agency wants it published.
--   Supported industries or business types, if applicable.
+- Confirmed service list.
+- Deliverables for each service.
+- Working process.
+- Pricing or quotation policy, if the agency wants it published.
+- Supported industries or business types, if applicable.
 
 ## Team
 
--   Team member names and approved public roles.
--   Short biographies.
--   Portraits or team photographs.
+- Team member names and approved public roles.
+- Short biographies.
+- Portraits or team photographs.
 
 ## AI knowledge base
 
--   Approved agency profile.
--   Services and FAQs.
--   Published case studies.
--   Project descriptions.
--   Inquiry and consultation guidance.
+- Approved agency profile.
+- Services and FAQs.
+- Published case studies.
+- Project descriptions.
+- Inquiry and consultation guidance.
 
-------------------------------------------------------------------------
+---
 
 # 13. Design and Product Principles
 
@@ -776,20 +788,20 @@ These principles should guide every design and development decision:
 9.  **Designed for growth.** The structure should support new services,
     projects, and features over time.
 
-------------------------------------------------------------------------
+---
 
 # 14. Initial Launch Scope
 
 To avoid delaying the launch, prioritize the following minimum release:
 
--   Finalized ATELIER identity and pink-accented dark design system.
--   Responsive homepage.
--   Work portfolio with real projects.
--   Individual case studies.
--   Four service departments.
--   Studio/About section.
--   Contact and project inquiry form.
--   CMS or admin workflow for managing portfolio content.
+- Finalized ATELIER identity and pink-accented dark design system.
+- Responsive homepage.
+- Work portfolio with real projects.
+- Individual case studies.
+- Four service departments.
+- Studio/About section.
+- Contact and project inquiry form.
+- CMS or admin workflow for managing portfolio content.
 
 The following can be released as subsequent enhancements: - ATELIER LABS
 interactive demonstrations. - RAG-powered ATELIER Intelligence. -
@@ -799,7 +811,7 @@ automation. - More complex 3D and scroll-driven experiences.
 This approach launches a strong agency portfolio early while preserving
 the larger vision.
 
-------------------------------------------------------------------------
+---
 
 # 15. Final Creative Direction
 
@@ -808,11 +820,11 @@ studio.
 
 Its website should communicate:
 
--   We understand brands and creative direction.
--   We know how to help businesses grow.
--   We can design and develop digital products and systems.
--   We understand AI and can apply it to real business needs.
--   We have completed work that demonstrates our capabilities.
+- We understand brands and creative direction.
+- We know how to help businesses grow.
+- We can design and develop digital products and systems.
+- We understand AI and can apply it to real business needs.
+- We have completed work that demonstrates our capabilities.
 
 The experience begins with strong visual storytelling, builds confidence
 through real client work, explains the studio's services, and then

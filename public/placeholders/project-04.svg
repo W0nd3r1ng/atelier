@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2100" height="900" viewBox="0 0 2100 900">
+  <defs><linearGradient id="bg" x1="0" y1=".5" x2="1" y2=".5"><stop stop-color="#0B0A0D"/><stop offset=".6" stop-color="#151319"/><stop offset="1" stop-color="#201B22"/></linearGradient></defs>
+  <rect width="2100" height="900" fill="url(#bg)"/>
+  <rect x="130" y="100" width="1840" height="610" rx="28" fill="#201B22" stroke="#F7F3F5" stroke-opacity=".14" stroke-width="3"/>
+  <rect x="130" y="100" width="250" height="610" rx="28" fill="#151319"/>
+  <rect x="430" y="150" width="690" height="240" rx="18" fill="#FF4FA3" fill-opacity=".75"/>
+  <rect x="1150" y="150" width="770" height="240" rx="18" fill="#0B0A0D" stroke="#FFC0DA" stroke-opacity=".22"/>
+  <rect x="430" y="420" width="360" height="240" rx="18" fill="#F7F3F5" fill-opacity=".08"/>
+  <rect x="820" y="420" width="1100" height="240" rx="18" fill="#151319" stroke="#FF2D7A" stroke-opacity=".35"/>
+  <path d="M900 575 C1100 500 1250 620 1450 520 S1720 540 1860 470" fill="none" stroke="#FFC0DA" stroke-width="8"/>
+  <text x="130" y="820" fill="#F7F3F5" font-family="Arial,sans-serif" font-size="52" font-weight="700">PLACEHOLDER · Dashboard Mockup</text>
+</svg>
